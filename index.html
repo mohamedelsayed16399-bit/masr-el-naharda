@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النهارده في تاريخ مصر</title>
+<meta name="theme-color" content="#0f2b46">
+<style>
+  :root{--ink:#0f2b46;--paper:#fbf8f2;--gold:#b8860b;--muted:#5d6b78}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
+  header{background:linear-gradient(160deg,#0f2b46,#1d4e6f);color:#fff;padding:22px 18px 26px;text-align:center}
+  header h1{margin:0;font-size:1.35rem;font-weight:700;letter-spacing:.3px}
+  header p{margin:6px 0 0;font-size:.95rem;opacity:.85}
+  main{max-width:640px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid #e8e0d2;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(15,43,70,.06)}
+  .year{display:inline-block;background:var(--gold);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;font-size:.95rem;margin-bottom:10px}
+  .card h2{margin:.2em 0 .5em;font-size:1.2rem;line-height:1.6}
+  .card p{margin:.6em 0}
+  .src{margin-top:14px;padding-top:12px;border-top:1px dashed #ddd4c4;font-size:.9rem}
+  .src a{color:#1d4e6f}
+  .streak{margin:14px 0;background:#fff;border:1px solid #e8e0d2;border-radius:12px;padding:12px 14px;font-size:.95rem;display:flex;justify-content:space-between;align-items:center}
+  .streak b{color:var(--gold)}
+  .archive{margin-top:16px;background:#fff;border:1px solid #e8e0d2;border-radius:12px;padding:14px}
+  .archive h3{margin:0 0 10px;font-size:1rem}
+  input[type=date]{font:inherit;padding:8px;border:1px solid #cfc6b6;border-radius:8px;background:#fdfbf7;width:100%}
+  #result{margin-top:12px;font-size:.95rem}
+  footer{max-width:640px;margin:10px auto 30px;padding:0 16px;color:var(--muted);font-size:.82rem;text-align:center}
+  .empty{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>النهارده في تاريخ مصر</h1>
+  <p id="today">—</p>
+</header>
+<main>
+  <div class="card" id="card"><p class="empty">بيحمّل…</p></div>
+  <div class="streak"><span>أيام متتالية</span><b id="streak">0</b></div>
+  <div class="archive">
+    <h3>دوّر على يوم تاني</h3>
+    <input type="date" id="pick" aria-label="اختار تاريخ">
+    <div id="result"></div>
+  </div>
+</main>
+<footer>
+  المحتوى بيتجهز دفعات أسبوعية، والصفحة بتختار يومها من تاريخ جهازك. نسخة أولى: الصوت والصورة في الدفعة الجاية.
+</footer>
+<script>
+const DATA = {
+  "12-06": {
+    year: "١٩١٢",
+    title: "اكتشاف رأس نفرتيتي في تل العمارنة",
+    body: "في ٦ ديسمبر ١٩١٢ لقيت بعثة ألمانية بتمويل من الجمعية الشرقية الألمانية (Deutsche Orient-Gesellschaft) تمثال رأس نفرتيتي في تل العمارنة بمحافظة المنيا. التمثال ده بقى واحد من أشهر آثار مصر اللي برّه البلد.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — Nefertiti Bust", url: "https://en.wikipedia.org/wiki/Nefertiti_Bust"},
+      {name: "دار الهلال — حدث في مثل هذا اليوم ٦ ديسمبر", url: "https://darelhilal.com/News/3357861.aspx"}
+    ]
+  }
+};
+const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const key = d => String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const iso = d => d.toISOString().slice(0,10);
+
+function render(el, k, d){
+  const e = DATA[k];
+  if(!e){ el.innerHTML = '<p class="empty">اليوم ده لسه مافيهوش حدث منشور. الدفعة الجاية بتغطيه.</p>'; return; }
+  const src = e.sources.map(s => '<a href="'+s.url+'" target="_blank" rel="noopener">'+s.name+'</a>').join(' · ');
+  el.innerHTML = '<span class="year">'+e.year+'</span><h2>'+e.title+'</h2><p>'+e.body+'</p><div class="src">المصادر: '+src+'</div>';
+}
+
+const now = new Date();
+document.getElementById("today").textContent = now.getDate()+" "+AR_MONTHS[now.getMonth()]+" "+now.getFullYear();
+render(document.getElementById("card"), key(now));
+
+// streak
+try{
+  const s = JSON.parse(localStorage.getItem("mnh_streak")||'{"last":null,"n":0}');
+  const t = iso(now), y = iso(new Date(now.getTime()-864e5));
+  let n = s.n;
+  if(s.last === t){ /* same day */ }
+  else if(s.last === y){ n = s.n + 1; }
+  else { n = 1; }
+  localStorage.setItem("mnh_streak", JSON.stringify({last:t, n:n}));
+  document.getElementById("streak").textContent = n;
+}catch(e){}
+
+document.getElementById("pick").addEventListener("change", ev => {
+  const v = ev.target.value; if(!v) return;
+  const [Y,M,D] = v.split("-").map(Number);
+  render(document.getElementById("result"), String(M).padStart(2,"0")+"-"+String(D).padStart(2,"0"), new Date(Y,M-1,D));
+});
+</script>
+</body>
+</html>
