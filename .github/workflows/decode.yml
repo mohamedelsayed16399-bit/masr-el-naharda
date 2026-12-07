@@ -22,9 +22,11 @@ jobs:
           echo "found ${#files[@]} b64 files"
           if [ "${#files[@]}" -eq 0 ]; then echo "no b64 files"; exit 1; fi
           for f in "${files[@]}"; do
-            out="${f%.b64}"
+            out="${f%.b64}.png"
             tr -d '\n\r' < "$f" | base64 -d > "$out"
-            echo "decoded $f -> $out ($(stat -c%s "$out") bytes)"
+            size=$(stat -c%s "$out")
+            echo "decoded $f -> $out ($size bytes)"
+            if [ "$size" -lt 100 ]; then echo "ERROR: $out is too small"; exit 1; fi
           done
       - name: Commit PNGs
         run: |
@@ -33,5 +35,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A cards
           git status --short
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "decode card images"
           git push
