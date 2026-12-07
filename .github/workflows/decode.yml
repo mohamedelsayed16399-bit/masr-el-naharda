@@ -25,8 +25,9 @@ jobs:
             out="${f%.b64}.png"
             tr -d '\n\r' < "$f" | base64 -d > "$out"
             size=$(stat -c%s "$out")
-            echo "decoded $f -> $out ($size bytes)"
-            if [ "$size" -lt 100 ]; then echo "ERROR: $out is too small"; exit 1; fi
+            magic=$(head -c 4 "$out" | od -An -tx1 | tr -d ' \n')
+            echo "decoded $f -> $out ($size bytes, magic $magic)"
+            if [ "$magic" != "89504e47" ]; then echo "ERROR: $out is not a PNG"; exit 1; fi
           done
       - name: Commit PNGs
         run: |
