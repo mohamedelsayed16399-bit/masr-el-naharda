@@ -53,6 +53,7 @@ jobs:
             process.exit(0);
           }
           await new Promise(r => setTimeout(r, 600));
+          fs.mkdirSync('cards', { recursive: true });
           await page.screenshot({ path: 'cards/' + k + '.png' });
           console.log('wrote cards/' + k + '.png');
           await browser.close();
