@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>كارت النهارده في تاريخ مصر</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1080px;overflow:hidden;background:#0b1f33}
+  body{font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;color:#fff;padding:70px 78px 56px;display:flex;flex-direction:column;position:relative}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(1100px 760px at 88% -18%,#21577a 0%,rgba(11,31,51,0) 60%)}
+  body:after{content:"";position:absolute;inset-inline:0;top:0;height:8px;background:linear-gradient(90deg,rgba(200,149,47,0),#c8952f,rgba(200,149,47,0))}
+  .top{display:flex;align-items:center;justify-content:space-between;position:relative}
+  .brand{display:flex;align-items:center;gap:18px;font-size:33px;color:#e8d9b8;font-weight:700}
+  .mark{width:44px;height:44px;background:#c8952f;transform:rotate(45deg);border-radius:7px}
+  .date{font-size:28px;color:#93aec2;border:1px solid rgba(147,174,194,.35);border-radius:999px;padding:6px 22px}
+  .mid{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative}
+  .year{display:inline-block;align-self:flex-start;font-size:34px;font-weight:800;color:#4a3208;background:#e9cf9b;border-radius:999px;padding:4px 26px}
+  h1{font-size:82px;line-height:1.26;font-weight:800;margin:26px 0 0;color:#fff;max-width:930px}
+  .rule{height:5px;width:190px;background:linear-gradient(90deg,#c8952f,rgba(200,149,47,0));margin:32px 0 28px}
+  .lead{font-size:39px;line-height:1.66;color:#c6d6e2;max-width:930px}
+  .foot{position:relative;border-top:1px solid rgba(147,174,194,.22);padding-top:24px;text-align:center}
+  .url{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#e8d9b8;font-size:26px}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><span class="mark"></span><span>النهارده في تاريخ مصر</span></div>
+    <div class="date" id="date">—</div>
+  </div>
+  <div class="mid">
+    <span class="year" id="year">—</span>
+    <h1 id="title">بيحمّل…</h1>
+    <div class="rule"></div>
+    <p class="lead" id="lead"></p>
+  </div>
+  <div class="foot"><span class="url">mohamedelsayed16399-bit.github.io/masr-el-naharda</span></div>
+<script>
+const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const ar = n => String(n).replace(/[0-9]/g, d => AR_DIGITS[+d]);
+const lat = s => String(s).replace(/[A-Za-z][A-Za-z0-9]*(?:[ .,'\u2019\-\u2013&][A-Za-z0-9]+)*/g, m => '<bdi dir="ltr">' + m + '</bdi>');
+const key = d => String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+
+function draw(DATA, k){
+  const now = new Date();
+  const p = k.split("-").map(Number);
+  const e = DATA[k];
+  document.getElementById("date").textContent = ar(p[1]) + " " + AR_MONTHS[p[0]-1] + " " + ar(now.getFullYear());
+  if(!e){
+    document.getElementById("year").textContent = "—";
+    document.getElementById("title").textContent = "مفيش حدث منشور لليوم ده";
+    document.getElementById("lead").textContent = "الدفعة الجاية بتغطيه.";
+    return;
+  }
+  document.getElementById("year").textContent = e.year;
+  document.getElementById("title").innerHTML = lat(e.title);
+  let one = e.body.split(". ")[0];
+  if(one.length < e.body.length) one += ".";
+  if(one.length > 170){
+    const cut = one.lastIndexOf("،", 150);
+    one = one.slice(0, cut > 60 ? cut : 150) + "…";
+  }
+  document.getElementById("lead").innerHTML = lat(one);
+  document.title = e.title + " — النهارده في تاريخ مصر";
+}
+
+const want = new URLSearchParams(location.search).get("d") || key(new Date());
+fetch("index.html").then(r => r.text()).then(t => {
+  const m = t.match(/const DATA = (\{[\s\S]*?\n\});/);
+  if(!m) throw new Error("DATA not found");
+  draw(new Function("return (" + m[1] + ")")(), want);
+}).catch(() => {
+  document.getElementById("title").textContent = "مش قادر أجيب المحتوى";
+});
+</script>
+</body>
+</html>
