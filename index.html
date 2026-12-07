@@ -725,8 +725,8 @@ function render(el, k, d){
   const e = DATA[k];
   el.classList.toggle("filled", !!e);
   if(!e){ el.innerHTML = '<p class="empty">' + (NONE.has(k) ? 'مفيش حدث موثق على التاريخ ده لحد دلوقتي.' : 'اليوم ده لسه مافيهوش حدث منشور. الدفعة الجاية بتغطيه.') + '</p>'; return; }
-  const src = e.sources.map(s => '<a href="'+s.url+'" target="_blank" rel="noopener">'+lat(s.name)+'</a>').join('');
-  el.innerHTML = '<article class="ev"><span class="year">'+latnum(e.year)+'</span><h2>'+lat(e.title)+'</h2><p>'+lat(e.body)+'</p><div class="src"><span class="lbl">المصادر:</span>'+src+'</div></article>';
+  const src = e.sources.map(s => '<a href="'+s.url+'" target="_blank" rel="noopener">'+lat(latnum(s.name))+'</a>').join('');
+  el.innerHTML = '<article class="ev"><span class="year">'+latnum(e.year)+'</span><h2>'+lat(latnum(e.title))+'</h2><p>'+lat(latnum(e.body))+'</p><div class="src"><span class="lbl">المصادر:</span>'+src+'</div></article>';
 }
 
 function updateCard(k){
