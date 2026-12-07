@@ -39,6 +39,7 @@
 const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 const ar = n => String(n).replace(/[0-9]/g, d => AR_DIGITS[+d]);
+const latnum=s=>/[\u0660-\u0669]/.test(s)?String(s).replace(/[\u0660-\u0669]/g,d=>"\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d)):s;
 const lat = s => String(s).replace(/[A-Za-z][A-Za-z0-9]*(?:[ .,'\u2019\-\u2013&][A-Za-z0-9]+)*/g, m => '<bdi dir="ltr">' + m + '</bdi>');
 const key = d => String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 
@@ -46,19 +47,19 @@ function draw(DATA, k){
   const now = new Date();
   const p = k.split("-").map(Number);
   const e = DATA[k];
-  document.getElementById("date").textContent = ar(p[1]) + " " + AR_MONTHS[p[0]-1] + " " + ar(now.getFullYear());
+  document.getElementById("date").textContent = p[1] + " " + AR_MONTHS[p[0]-1] + " " + now.getFullYear();
   if(!e){
     document.getElementById("year").textContent = "—";
     document.getElementById("title").textContent = "مفيش حدث منشور لليوم ده";
     document.getElementById("lead").textContent = "الدفعة الجاية بتغطيه.";
     return;
   }
-  document.getElementById("year").textContent = e.year;
-  document.getElementById("title").innerHTML = lat(e.title);
+  document.getElementById("year").textContent = latnum(e.year);
+  document.getElementById("title").innerHTML = lat(latnum(e.title));
   const parts = e.body.split(". ");
   let one = parts[0];
   if(parts.length > 1) one += ".";
-  document.getElementById("lead").innerHTML = lat(one);
+  document.getElementById("lead").innerHTML = lat(latnum(one));
   document.title = e.title + " — النهارده في تاريخ مصر";
   fit();
 }
@@ -85,3 +86,4 @@ fetch("index.html").then(r => r.text()).then(t => {
 </script>
 </body>
 </html>
+
