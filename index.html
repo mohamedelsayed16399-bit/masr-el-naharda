@@ -300,10 +300,11 @@ const iso = d => d.toISOString().slice(0,10);
 const AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
 const ar=n=>String(n).replace(/[0-9]/g,d=>AR_DIGITS[+d]);
 const lat=s=>String(s).replace(/[A-Za-z][A-Za-z0-9]*(?:[ .,'\u2019\-\u2013&][A-Za-z0-9]+)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
+const NONE = new Set(["12-02","12-16","12-17","12-20","12-22","12-29","12-30","12-31"]);
 function render(el, k, d){
   const e = DATA[k];
   el.classList.toggle("filled", !!e);
-  if(!e){ el.innerHTML = '<p class="empty">اليوم ده لسه مافيهوش حدث منشور. الدفعة الجاية بتغطيه.</p>'; return; }
+  if(!e){ el.innerHTML = '<p class="empty">' + (NONE.has(k) ? 'مفيش حدث موثق على التاريخ ده لحد دلوقتي.' : 'اليوم ده لسه مافيهوش حدث منشور. الدفعة الجاية بتغطيه.') + '</p>'; return; }
   const src = e.sources.map(s => '<a href="'+s.url+'" target="_blank" rel="noopener">'+lat(s.name)+'</a>').join('');
   el.innerHTML = '<article class="ev"><span class="year">'+e.year+'</span><h2>'+lat(e.title)+'</h2><p>'+lat(e.body)+'</p><div class="src"><span class="lbl">المصادر:</span>'+src+'</div></article>';
 }
