@@ -25,6 +25,20 @@
   .ev .src a:hover,.ev .src a:focus-visible{text-decoration:underline}
   .ev .src a:before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:8px;border-radius:1px;background:var(--gold);transform:rotate(45deg) translateY(-1px)}
   .empty{margin:0;padding:10px 2px;color:var(--muted);font-size:.95rem;line-height:1.9;text-align:center}
+  .ev.none{text-align:center}
+  .ev.none .tag{display:inline-block;padding:4px 14px;border:1px dashed #c8a86a;border-radius:999px;color:#8a6320;font-size:.82rem;font-weight:700}
+  .ev.none h2{margin:12px 0 8px;font-size:1.18rem;font-weight:800;color:var(--ink)}
+  .ev.none p{margin:0;font-size:1rem;color:var(--muted);line-height:1.95}
+  .ev.none .near{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .ev.none .lbl{display:block;margin-bottom:8px;color:var(--muted);font-size:.82rem}
+  .nearbtn{display:block;padding:13px 16px;background:var(--gold-soft);border:1px solid #e3cda1;border-radius:14px;color:var(--gold-ink);font-size:.98rem;font-weight:700;line-height:1.7;text-decoration:none}
+  .nearbtn:hover,.nearbtn:focus-visible{border-color:var(--gold);background:#f0e0be;outline:none}
+  .cardlink[hidden]{display:none}
+  .ev.none .why{margin-top:10px}
+  .ev.none .why summary{display:inline-block;padding:2px 10px;color:var(--muted);font-size:.82rem;cursor:pointer;list-style:none;border-bottom:1px dotted var(--muted)}
+  .ev.none .why summary::-webkit-details-marker{display:none}
+  .ev.none .why summary{font-weight:600}
+  .ev.none .why p{margin-top:8px;font-size:.92rem;text-align:start;line-height:1.9}
   .cardshot{display:block;margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid #d9bd85;background:var(--card);box-shadow:0 6px 18px rgba(11,31,51,.10)}
 .cardshot[hidden]{display:none}
 .cardshot img{display:block;width:100%;height:auto}
@@ -58,7 +72,7 @@
   </a>
   <p class="cardpending" id="cardpending" hidden>كارت النهاردة لسه — بيتولّد أوتوماتيك كل يوم الصبح.</p>
   <a class="cardlink" href="card.html" target="_blank" rel="noopener">كارت اليوم — صورة تتحط في واتساب</a>
-  <div class="streak"><span class="k">أيام متتالية</span><b id="streak">٠</b></div>
+  <div class="streak"><span class="k" id="streaklbl">يوم متتالي</span><b id="streak">٠</b></div>
   <div class="archive">
     <h3>دوّر على يوم تاني</h3>
     <input type="date" id="pick" aria-label="اختار تاريخ">
@@ -213,6 +227,24 @@ const DATA = {
     ]
   },
 
+  "02-19": {
+    year: "١٩٠١",
+    title: "ميلاد محمد نجيب",
+    body: "في 19 فبراير 1901 اتولد محمد نجيب في الخرطوم، وبقى أول رئيس لجمهورية مصر بعد ثورة 23 يوليو 1952. كان ضابط في الجيش المصري، واتولى رئاسة الجمهورية في 1953، واستقال في 1954 بعد خلافات مع مجلس قيادة الثورة. عاش بعدها بعيد عن السلطة، واتوفى سنة 1984.",
+    sources: [
+      {name: "ويكيبيديا العربية — 19 فبراير", url: "https://ar.wikipedia.org/wiki/19_%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1"},
+      {name: "ويكيبيديا الإنجليزية — Mohamed Naguib", url: "https://en.wikipedia.org/wiki/Mohamed_Naguib"}
+    ]
+  },
+  "02-20": {
+    year: "٢٠٠٢",
+    title: "حريق قطار العياط",
+    body: "في 20 فبراير 2002 اشتعلت النار في قطار ركاب على خط الصعيد عند العياط، وراح ضحيتها أكتر من 370 راكب. الحادثة بقت من أسوأ كوارث القطارات في تاريخ مصر. التحقيقات وقتها اتكلمت عن أسباب في تشغيل القطار وتجهيزاته، والحادثة خلت ملف السكك الحديدية قضية رأي عام.",
+    sources: [
+      {name: "ويكيبيديا العربية — 20 فبراير", url: "https://ar.wikipedia.org/wiki/20_%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1"},
+      {name: "ويكيبيديا الإنجليزية — Al Ayyat train disaster", url: "https://en.wikipedia.org/wiki/Al_Ayyat_train_disaster"}
+    ]
+  },
   "02-22": {
     year: "١٩٥٨",
     title: "قيام الجمهورية العربية المتحدة",
@@ -276,6 +308,218 @@ const DATA = {
     ]
   },
 
+  "03-01": {
+    year: "١٨١١",
+    title: "مذبحة القلعة",
+    body: "في 1 مارس 1811 استدرج محمد علي باشا قادة المماليك لقلعة الجبل في القاهرة بمناسبة الاحتفال بكسوة الكعبة، وبعد ما دخلوا أمر بإغلاق الأبواب وقتلهم. الحادثة اتعرفت بـ«مذبحة القلعة»، وراح ضحيتها مئات من المماليك، واتقدّر عددهم بحوالي 470. المذبحة أنهت نفوذ المماليك في مصر نهائيًا، وخلّت محمد علي يبقى الحاكم الفعلي الوحيد للبلد.",
+    sources: [
+      {name: "ويكيبيديا العربية — مذبحة القلعة", url: "https://ar.wikipedia.org/wiki/%D9%85%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D9%82%D9%84%D8%B9%D8%A9"},
+      {name: "بوابة محافظة القاهرة — 1 مارس 1811", url: "https://cairo.gov.eg/ar/more/events/march/castle-massacre/"}
+    ]
+  },
+
+  "03-02": {
+    year: "١٨٩٥",
+    title: "وفاة الخديوي إسماعيل",
+    body: "في 2 مارس 1895 اتوفى الخديوي إسماعيل في إسطنبول عن 64 سنة. إسماعيل حكم مصر من 1863 لحد 1879، وعهده شاف افتتاح قناة السويس سنة 1869 وتوسع عمراني كبير في القاهرة، وكمان ديون ضخمة أدت لعزله. بعد عزله عاش في المنفى، واتدفن في القاهرة.",
+    sources: [
+      {name: "ويكيبيديا العربية — 2 مارس", url: "https://ar.wikipedia.org/wiki/2_%D9%85%D8%A7%D8%B1%D8%B3"},
+      {name: "ويكيبيديا الإنجليزية — Ismail Pasha", url: "https://en.wikipedia.org/wiki/Ismail_Pasha"}
+    ]
+  },
+  "03-03": {
+    year: "١٩٥٦",
+    title: "حق المرأة المصرية في الانتخاب",
+    body: "في 3 مارس 1956 صدر قانون تنظيم مباشرة الحقوق السياسية رقم 73 لسنة 1956، واللي منح المرأة المصرية حق الانتخاب لأول مرة. القانون صدر في عهد جمال عبد الناصر بعد دستور 1956، وبقى نقطة تحول في المشاركة السياسية للنساء في مصر. أول انتخابات شاركت فيها المرأة كانت بعدها بشهور.",
+    sources: [
+      {name: "اليوم السابع — 3 مارس 1956", url: "https://www.youm7.com/story/2020/3/3/%D8%B3-%D9%88-%D8%AC-%D9%83%D9%84-%D9%85%D8%A7-%D8%AA%D8%B1%D9%8A%D8%AF-%D9%85%D8%B9%D8%B1%D9%81%D8%AA%D9%87-%D8%B9%D9%86-%D8%A3%D9%88%D9%84-%D9%82%D8%A7%D9%86%D9%88%D9%86/4654420"},
+      {name: "منشورات قانونية — القانون 73 لسنة 1956", url: "https://manshurat.org/node/1560"}
+    ]
+  },
+
+  "03-05": {
+    year: "١٩٥٨",
+    title: "الدستور المؤقت للجمهورية العربية المتحدة",
+    body: "في 5 مارس 1958 صدر في دمشق الدستور المؤقت للجمهورية العربية المتحدة، بعد أسابيع من إعلان الوحدة بين مصر وسوريا. الدستور نص على إن الدولة العربية المتحدة جمهورية ديمقراطية مستقلة، ونظم شكل الحكم في الدولة الجديدة. اتنشر في الجريدة الرسمية يوم 13 مارس 1958، وفضل أساس الحكم لحد انفصال سوريا في 1961.",
+    sources: [
+      {name: "المركز السوري للدراسات القانونية — دستور 1958", url: "https://sl-center.org/2021/12/%d8%af%d8%b3%d8%aa%d9%88%d8%b1-%d8%a7%d9%84%d8%ac%d9%85%d9%87%d9%88%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%b9%d8%b1%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d8%ad%d8%af%d8%a9-5-%d8%a2%d8%b0%d8%a7%d8%b1/"},
+      {name: "ConstitutionNet — الدستور المؤقت 1958", url: "https://constitutionnet.org/ar/vl/item/ldstwr-lmwqt-lljmhwry-lrby-lmthd-msr-wswry-lsdr-fy-dmshq-fy-5-adhrmrs-1958-wlmnshwr-fy-ljryd"}
+    ]
+  },
+  "03-07": {
+    year: "١٩٧٩",
+    title: "زيارة كارتر للقاهرة قبل معاهدة السلام",
+    body: "في 7 مارس 1979 وصل الرئيس الأمريكي جيمي كارتر القاهرة في زيارة قبل توقيع معاهدة السلام المصرية الإسرائيلية بأيام. الزيارة كانت جزء من جولة كارتر في المنطقة قبل التوقيع في واشنطن يوم 26 مارس. كارتر كان راعي مفاوضات كامب ديفيد اللي أدت للمعاهدة.",
+    sources: [
+      {name: "ويكيبيديا العربية — 7 مارس", url: "https://ar.wikipedia.org/wiki/7_%D9%85%D8%A7%D8%B1%D8%B3"},
+      {name: "الوطن — 7 مارس 1979", url: "https://www.elwatannews.com/news/details/4626869"}
+    ]
+  },
+
+  "03-08": {
+    year: "١٩٥٧",
+    title: "إعادة فتح قناة السويس",
+    body: "في 8 مارس 1957 أعادت مصر فتح قناة السويس للملاحة بعد ما اكتمل انسحاب القوات الإسرائيلية من سيناء وقطاع غزة. القناة كانت اتقفلت بعد تأميمها في يوليو 1956 والعدوان الثلاثي اللي بعده. إعادة الفتح كانت الخطوة الأخيرة في استعادة مصر السيطرة الكاملة على الممر المائي.",
+    sources: [
+      {name: "اليوم السابع — 8 مارس 1957", url: "https://www.youm7.com/story/2023/3/8/%D9%85%D8%B5%D8%B1-%D8%AA%D8%B9%D9%8A%D8%AF-%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-%D9%82%D9%86%D8%A7%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3-%D8%B9%D8%A7%D9%851957-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%86%D8%B3%D8%AD%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D8%AF%D9%88%D8%A7%D9%86-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D9%89/6107697"},
+      {name: "HISTORY — March 8, 1957", url: "https://www.history.com/this-day-in-history/march-8/egypt-opens-the-suez-canal"}
+    ]
+  },
+
+  "03-09": {
+    year: "١٩٦٩",
+    title: "استشهاد عبد المنعم رياض",
+    body: "في 9 مارس 1969 استشهد الفريق أول عبد المنعم رياض رئيس أركان حرب القوات المسلحة المصرية وهو بيتفقد الجبهة في الإسماعيلية إبان حرب الاستنزاف. المدفعية الإسرائيلية كانت بتقصف الموقع وقتها. رياض كان من أبرز قادة الجيش المصري واتلقب بـ«الجنرال الذهبي»، واليوم ده بقى عيد الشهيد في مصر.",
+    sources: [
+      {name: "بوابة محافظة القاهرة — 9 مارس 1969", url: "https://www.cairo.gov.eg/ar/more/events/march/abdel-moneim-riyad-martyr/"},
+      {name: "الأهرام — 9 مارس 1969", url: "https://gate.ahram.org.eg/News/2128440.aspx"}
+    ]
+  },
+
+  "03-13": {
+    year: "١٩٠٢",
+    title: "ميلاد محمد عبد الوهاب",
+    body: "في 13 مارس 1902 اتولد محمد عبد الوهاب في القاهرة، وبقى واحد من أكبر ملحني ومغني العالم العربي في القرن العشرين. بدأ الغنا في العشرينيات، ولحّن لأفلام مصرية كتير، واشتغل مع كبار الشعراء والمطربين. دوره في تطوير الموسيقى العربية خلى الناس تلقبه «موسيقار الأجيال».",
+    sources: [
+      {name: "ويكيبيديا العربية — 13 مارس", url: "https://ar.wikipedia.org/wiki/13_%D9%85%D8%A7%D8%B1%D8%B3"},
+      {name: "ويكيبيديا الإنجليزية — Mohammed Abdel Wahab", url: "https://en.wikipedia.org/wiki/Mohammed_Abdel_Wahab"}
+    ]
+  },
+  "03-15": {
+    year: "١٩٢٢",
+    title: "فؤاد الأول ملكًا على مصر",
+    body: "في 15 مارس 1922 بقى السلطان فؤاد ملكًا على مصر، بعد تصريح 28 فبراير اللي اعترفت فيه بريطانيا باستقلال مصر. اللقب اتغير من سلطان لملك مع إعلان المملكة المصرية، وحكم فؤاد لحد وفاته في 28 أبريل 1936. عهده شاف دستور 1923 والحياة البرلمانية اللي قامت بعده.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — Fuad I of Egypt", url: "https://en.wikipedia.org/wiki/Fuad_I_of_Egypt"},
+      {name: "ويكيبيديا العربية — 15 مارس", url: "https://ar.wikipedia.org/wiki/15_%D9%85%D8%A7%D8%B1%D8%B3"}
+    ]
+  },
+
+  "03-17": {
+    year: "١٨٩٢",
+    title: "ميلاد سيد درويش",
+    body: "في 17 مارس 1892 اتولد سيد درويش في الإسكندرية، وبقى من أهم المجددين في الموسيقى المصرية. ربط الغنا بالجماهير وبالسياسة، وأغانيه كانت بتتغنى في مظاهرات 1919. مات سنة 1923 وعنده 31 سنة، وساب أعمال لسه بتتدرس لحد النهارده.",
+    sources: [
+      {name: "ويكيبيديا العربية — 17 مارس", url: "https://ar.wikipedia.org/wiki/17_%D9%85%D8%A7%D8%B1%D8%B3"},
+      {name: "ويكيبيديا الإنجليزية — Sayed Darwish", url: "https://en.wikipedia.org/wiki/Sayed_Darwish"}
+    ]
+  },
+  "03-18": {
+    year: "١٩٦٣",
+    title: "افتتاح مطار القاهرة الجديد",
+    body: "في 18 مارس 1963 اتفتح مبنى مطار القاهرة الجديد، واللي بقى بعدها المطار الدولي الرئيسي لمصر. المبنى اتبني بين المدرجين بعد دراسات بدأت من 1955 لتوسيع الطاقة الاستيعابية. المطار بقى حلقة وصل رئيسية بين أفريقيا وأوروبا والشرق الأوسط.",
+    sources: [
+      {name: "الهيئة الوطنية للإعلام — 18 مارس 1963", url: "https://www.maspero.eg/same-day/2024/03/18/763942/1963%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF"},
+      {name: "مطار القاهرة الدولي — معلومات عن المطار", url: "https://www.cairo-airport.com/ar-eg/%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B1/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D8%B9%D9%86-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B1"}
+    ]
+  },
+
+  "03-19": {
+    year: "١٩٨٩",
+    title: "رفع العلم المصري على طابا",
+    body: "في 19 مارس 1989 اترفع العلم المصري على طابا بعد ما استلمتها مصر من إسرائيل، وده كان نهاية نزاع حدودي قعد حوالي 7 سنين. التحكيم الدولي حكم لمصر في 1988، وبعده اتنفذ الجلاء والاستلام. اليوم ده بقى مناسبة رسمية في مصر كل سنة.",
+    sources: [
+      {name: "وزارة الخارجية المصرية — ذكرى رفع العلم على طابا", url: "https://www.mfa.gov.eg/ar/Ministers/Details/StatementsAndWordsOfTheMinisterOfForeignAffairs/1700"},
+      {name: "الهيئة الوطنية للإعلام — 19 مارس 1989", url: "https://www.maspero.eg/same-day/2026/03/19/936192/1989-%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D8%B9%D9%84%D9%89-%D8%B7%D8%A7%D8%A8%D8%A7"}
+    ]
+  },
+
+  "03-21": {
+    year: "١٨٠١",
+    title: "معركة الإسكندرية (كانوب)",
+    body: "في 21 مارس 1801 وقعت معركة الإسكندرية، المعروفة كمان بمعركة كانوب، بين الجيش الفرنسي بقيادة الجنرال مينو والفرقة البريطانية بقيادة رالف أبركرومبي. المعركة كانت جزء من محاولة البريطانيين إخراج الفرنسيين من مصر بعد حملة بونابرت. البريطانيين كسبوا المعركة، وأبركرومبي اتقتل فيها، والطريق بقى مفتوح لخروج الفرنسيين من مصر في نفس السنة.",
+    sources: [
+      {name: "ويكيبيديا العربية — معركة الإسكندرية (كانوب)", url: "https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9_(%D9%83%D8%A7%D9%86%D9%88%D8%A8)"},
+      {name: "المعرفة — معركة الإسكندرية 1801", url: "https://www.marefa.org/%D9%85%D8%B9%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9_(1801)"}
+    ]
+  },
+  "03-22": {
+    year: "١٩٤٥",
+    title: "تأسيس جامعة الدول العربية",
+    body: "في 22 مارس 1945 اتأسست جامعة الدول العربية في القاهرة بسبع دول: مصر والعراق ولبنان والسعودية وسوريا والأردن واليمن. التأسيس جه بعد بروتوكول الإسكندرية اللي وقّعته الدول العربية في 1944. الجامعة بقت أكبر تنظيم إقليمي عربي، ومقرها الدائم فضل في القاهرة.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — Arab League", url: "https://en.wikipedia.org/wiki/Arab_League"},
+      {name: "ويكيبيديا العربية — 22 مارس", url: "https://ar.wikipedia.org/wiki/22_%D9%85%D8%A7%D8%B1%D8%B3"}
+    ]
+  },
+
+  "03-23": {
+    year: "٢٠٢١",
+    title: "جنوح سفينة إيفر جيفين في قناة السويس",
+    body: "في 23 مارس 2021 جنحت سفينة الحاويات إيفر جيفين في قناة السويس وهي في رحلتها من ماليزيا لهولندا، واتقفلت الملاحة في الاتجاهين. السفينة قعدت 6 أيام لحد ما اتعومت في 29 مارس، وتأخيرها كلّف التجارة العالمية مليارات الدولارات. الحادثة خلت العالم كله يتابع قناة السويس من جديد.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — 2021 Suez Canal obstruction", url: "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction"},
+      {name: "ويكيبيديا العربية — 23 مارس", url: "https://ar.wikipedia.org/wiki/23_%D9%85%D8%A7%D8%B1%D8%B3"}
+    ]
+  },
+
+  "03-25": {
+    year: "١٩٦٤",
+    title: "بدء إرسال إذاعة القرآن الكريم",
+    body: "في 25 مارس 1964 بدأ إرسال إذاعة القرآن الكريم من القاهرة، وبقيت أول إذاعة متخصصة في القرآن في العالم العربي. الإذاعة اتأسست في عهد جمال عبد الناصر، ومقرها القاهرة، ولسه شغالة لحد النهارده. الإذاعة بقت مدرسة في التلاوة والتجويد، وخرج منها أصوات معروفة في مصر والعالم الإسلامي.",
+    sources: [
+      {name: "الهيئة الوطنية للإعلام — 25 مارس 1964", url: "https://www.maspero.eg/same-day/2026/03/25/938111/1964-%D8%A8%D8%AF%D8%A1-%D8%A5%D8%B1%D8%B3%D8%A7%D9%84-%D8%A5%D8%B0%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86-%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85"},
+      {name: "إذاعة القرآن الكريم — تاريخ الإذاعة", url: "https://misrquran.gov.eg/about-the-broadcast"}
+    ]
+  },
+
+  "03-26": {
+    year: "١٩٧٩",
+    title: "معاهدة السلام المصرية الإسرائيلية",
+    body: "في 26 مارس 1979 اتوقعت معاهدة السلام بين مصر وإسرائيل في واشنطن تحت رعاية الولايات المتحدة. المعاهدة جاءت بعد اتفاقيات كامب ديفيد في 1978، وكانت أول معاهدة سلام بين إسرائيل ودولة عربية. مصر رجعت لها سيناء بالكامل بعدها، لكن المعاهدة خلت مصر تتعرض لمقاطعة عربية في نفس السنة.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — Egypt–Israel peace treaty", url: "https://en.wikipedia.org/wiki/Egypt%E2%80%93Israel_peace_treaty"},
+      {name: "ويكيبيديا العربية — 26 مارس", url: "https://ar.wikipedia.org/wiki/26_%D9%85%D8%A7%D8%B1%D8%B3"}
+    ]
+  },
+
+  "03-27": {
+    year: "١٩٧٩",
+    title: "مقاطعة الدول العربية لمصر",
+    body: "في 27 مارس 1979 اجتمع وزراء خارجية الدول العربية في بغداد وقرروا مقاطعة مصر وتجميد عضويتها في جامعة الدول العربية ونقل مقر الجامعة من القاهرة. القرار جه بعد توقيع معاهدة السلام المصرية الإسرائيلية بيوم واحد. المقاطعة استمرت حوالي 10 سنين لحد رجوع مصر لمقعدها في الجامعة سنة 1989.",
+    sources: [
+      {name: "وزارة الخارجية الأمريكية — مؤتمر بغداد 27 مارس 1979", url: "https://history.state.gov/historicaldocuments/frus1977-80v09Ed2/d242"},
+      {name: "ويكيبيديا العربية — 27 مارس", url: "https://ar.wikipedia.org/wiki/27_%D9%85%D8%A7%D8%B1%D8%B3"}
+    ]
+  },
+  "03-29": {
+    year: "١٩٢١",
+    title: "عودة سعد زغلول من المنفى",
+    body: "في 29 مارس 1921 رجع سعد زغلول ورفاقه للقاهرة بعد ما أفرجت عنهم بريطانيا ونقلتهم من منفاهم في سيشل. العودة كانت استقبال شعبي كبير من الطلبة والجماهير في القاهرة. عودته جاءت وثورة 1919 لسه مستمرة، وبقى الوفد بعدها القوة السياسية الأولى في البلد.",
+    sources: [
+      {name: "مصراوي — عودة سعد زغلول من المنفى", url: "https://www.masrawy.com/news/news-ayamzaman/details/2015/3/30/489132/%D8%B0%D9%83%D8%B1%D9%89-%D8%B9%D9%88%D8%AF%D8%A9-%D8%B3%D8%B9%D8%AF-%D8%B2%D8%BA%D9%84%D9%88%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D9%86%D9%81%D9%89-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%86%D8%A7%D8%AF%D8%B1-"},
+      {name: "اليوم السابع — 29 مارس 1921", url: "https://www.youm7.com/story/2024/3/29/%D8%B0%D9%83%D8%B1%D9%89-%D8%B9%D9%88%D8%AF%D8%A9-%D8%B3%D8%B9%D8%AF-%D8%B2%D8%BA%D9%84%D9%88%D9%84-%D9%88%D8%B1%D9%81%D8%A7%D9%82%D9%87-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D9%86%D9%81%D9%89-%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A9-%D9%8A%D8%B1%D8%AD%D8%A8%D9%88%D9%86-%D8%A8%D8%B2%D8%B9%D9%8A%D9%85/6527963"},
+      {name: "ويكيبيديا العربية — 29 مارس", url: "https://ar.wikipedia.org/wiki/29_%D9%85%D8%A7%D8%B1%D8%B3"}
+    ]
+  },
+  "03-28": {
+    year: "٢٠١٥",
+    title: "القمة العربية في شرم الشيخ",
+    body: "في 28 مارس 2015 اتعلنت في شرم الشيخ القمة العربية السادسة والعشرين، بحضور قادة وملوك الدول العربية. القمة ناقشت الأزمات في المنطقة، وعلى رأسها ليبيا واليمن وسوريا، وخرجت بقرار إنشاء قوة عربية مشتركة. القمة كانت أول مرة تستضيف فيها مصر قمة عربية بعد 2011.",
+    sources: [
+      {name: "ويكيبيديا العربية — القمة العربية 2015 (شرم الشيخ)", url: "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%82%D9%85%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_2015_(%D8%B4%D8%B1%D9%85_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE)"},
+      {name: "الهيئة الوطنية للإعلام — 28 مارس 2015", url: "https://www.maspero.eg/same-day/2026/03/28/939819/2015-%D8%A7%D9%84%D9%82%D9%85%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B4%D8%B1%D9%85-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE"}
+    ]
+  },
+  "03-30": {
+    year: "١٩٦٨",
+    title: "بيان 30 مارس",
+    body: "في 30 مارس 1968 أعلن الرئيس جمال عبد الناصر بيانًا للأمة حدد فيه برنامج المرحلة اللي بعد هزيمة 1967. البيان نص على إصلاحات سياسية وإعادة بناء الجيش والمجتمع، واتعرف بعدها باسم «بيان 30 مارس». البيان بقى وثيقة دستورية في مصر لحد ما صدر دستور 1971.",
+    sources: [
+      {name: "مكتبة الإسكندرية — نص بيان 30 مارس 1968", url: "http://nasser.bibalex.org/Data/GR09_1/Speeches/1968/680330_bayanat.htm"},
+      {name: "المعرفة — بيان 30 مارس", url: "https://www.marefa.org/%D8%A8%D9%8A%D8%A7%D9%86_30_%D9%85%D8%A7%D8%B1%D8%B3"}
+    ]
+  },
+
+  "03-31": {
+    year: "١٨٤١",
+    title: "ميلاد أحمد عرابي",
+    body: "في 31 مارس 1841 اتولد أحمد عرابي في قرية هرية رزنة بالشرقية، وبقى قائد الثورة العرابية سنة 1881. قاد الجيش المصري في مواجهة التدخل البريطاني، واتحاكم بعد فشل الثورة واتنفى لسيلان. رجع مصر بعد سنين، واتوفى سنة 1911، وبقى رمز للمقاومة في الذاكرة المصرية.",
+    sources: [
+      {name: "ويكيبيديا العربية — 31 مارس", url: "https://ar.wikipedia.org/wiki/31_%D9%85%D8%A7%D8%B1%D8%B3"},
+      {name: "ويكيبيديا الإنجليزية — Ahmed Orabi", url: "https://en.wikipedia.org/wiki/Ahmed_Orabi"}
+    ]
+  },
   "01-01": {
     year: "١٩٣٠",
     title: "مصطفى النحاس يشكّل وزارته التانية",
@@ -517,6 +761,15 @@ const DATA = {
       {name: "المصري اليوم — وفاة رفعت جبريل ١٤ ديسمبر ٢٠٠٩", url: "https://www.almasryalyoum.com/news/details/857838"}
     ]
   },
+  "12-17": {
+    year: "١٨٨٦",
+    title: "ميلاد نبوية موسى",
+    body: "في 17 ديسمبر 1886 اتولدت نبوية موسى في الزقازيق، وبقت من أهم رائدات تعليم البنات في مصر. دافعت عن حق البنات في التعليم في كتاباتها، واتعينت ناظرة لمدرسة البنات في الفيوم، وكانت من أول المصريات اللي حصلوا على شهادة الثانوية. نشاطها ساعد إن تعليم البنات ينتشر في مصر في بداية القرن العشرين.",
+    sources: [
+      {name: "ويكيبيديا العربية — 17 ديسمبر", url: "https://ar.wikipedia.org/wiki/17_%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1"},
+      {name: "ويكيبيديا الإنجليزية — Nabawiyya Musa", url: "https://en.wikipedia.org/wiki/Nabawiyya_Musa"}
+    ]
+  },
   "12-18": {
     year: "١٩١٤",
     title: "إنجلترا تعلن الحماية على مصر",
@@ -710,6 +963,144 @@ const DATA = {
       {name: "ويكيبيديا العربية — ١٣ ديسمبر", url: "https://ar.wikipedia.org/wiki/13_%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1"},
       {name: "دار الهلال — حدث في مثل هذا اليوم ١٣ ديسمبر", url: "https://darelhilal.com/News/3140559.aspx"}
     ]
+  },
+  "12-29": {
+    year: "1993",
+    title: "محادثات القاهرة بين إسرائيل ومنظمة التحرير",
+    body: "في 29 ديسمبر 1993 القاهرة استضافت جولة محادثات بين إسرائيل ومنظمة التحرير الفلسطينية على تنفيذ اتفاق أوسلو، وكان على رأس الموضوع انسحاب إسرائيل من غزة وأريحا. الجولة ناقشت ترتيبات الأمن وشكل السلطة الفلسطينية المؤقتة، والقاهرة كانت الراعي والمضيف. وكانت من أوائل المرات اللي الطرفين اتقابلوا فيها في عاصمة عربية بعد أوسلو.",
+    sources: [
+      {name: "ويكيبيديا العربية — 29 ديسمبر", url: "https://ar.wikipedia.org/wiki/29_%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1"},
+      {name: "The Independent — Peres stresses security concern, 29 Dec 1993", url: "https://www.independent.co.uk/news/world/peres-stresses-security-concern-1469738.html"},
+      {name: "Los Angeles Times — Arafat Is Pressed to Pull Back on Statehood Goals, 29 Dec 1993", url: "https://www.latimes.com/archives/la-xpm-1993-12-29-mn-6365-story.html"}
+    ]
+  },
+  "04-13": {
+    year: "2011",
+    title: "حبس مبارك على ذمة التحقيق",
+    body: "في 13 أبريل 2011 أمر النائب العام المصري بحبس الرئيس السابق محمد حسني مبارك ونجليه علاء وجمال 15 يوم على ذمة التحقيق، في اتهامات بفساد واستغلال نفوذ. القرار جه بعد أسابيع من مظاهرات في ميدان التحرير كانت بتطالب بمحاكمته، وكانت أول مرة يتقبض على مبارك بعد ما ساب الحكم في فبراير 2011.",
+    sources: [
+      {name: "BBC News — Egypt: Mubarak and sons detained, 13 April 2011", url: "https://www.bbc.com/news/world-africa-13058855"},
+      {name: "The Guardian — Hosni Mubarak detained, 13 April 2011", url: "https://www.theguardian.com/world/2011/apr/13/hosni-mubarak-detained-corruption-allegations"},
+      {name: "ويكيبيديا العربية — 13 أبريل", url: "https://ar.wikipedia.org/wiki/13_%D8%A3%D8%A8%D8%B1%D9%8A%D9%84"}
+    ]
+  },
+  "04-15": {
+    year: "1982",
+    title: "إعدام قتلة السادات",
+    body: "في 15 أبريل 1982 اتنفذ حكم الإعدام في خالد الإسلامبولي وخمسة من معاونيه، بعد إدانتهم في اغتيال الرئيس أنور السادات في 6 أكتوبر 1981. المحكمة أصدرت الحكم في مارس 1982، والتنفيذ تم في سجن طرة. الإسلامبولي كان ضابط في الجيش المصري، وكان قائد المجموعة اللي فتحت النار على المنصة في عرض 6 أكتوبر.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — Khaled Islambouli", url: "https://en.wikipedia.org/wiki/Khaled_Islambouli"},
+      {name: "ويكيبيديا العربية — 15 أبريل", url: "https://ar.wikipedia.org/wiki/15_%D8%A3%D8%A8%D8%B1%D9%8A%D9%84"}
+    ]
+  },
+  "04-17": {
+    year: "1963",
+    title: "اتفاق الوحدة الثلاثية في القاهرة",
+    body: "في 17 أبريل 1963 وقّع جمال عبد الناصر مع رئيسي سوريا والعراق في قصر القبة بالقاهرة اتفاق وحدة ثلاثية بين مصر وسوريا والعراق، على أساس فيدرالي. الاتفاق جه بعد مفاوضات طويلة، لكنه ما دخلش حيز التنفيذ واتجمّد بعد شهور بسبب خلافات على الصلاحيات ووضع حزب البعث.",
+    sources: [
+      {name: "العربي — اتفاقية الوحدة بين مصر وسورية والعراق 17 إبريل 1963", url: "https://www.alaraby.co.uk/maaref/events/17-%D8%A3%D8%A8%D8%B1%D9%8A%D9%84/%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%AD%D8%AF%D8%A9-%D8%A8%D9%8A%D9%86-%D9%85%D8%B5%D8%B1-%D9%88%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-17-%D8%A5%D8%A8%D8%B1%D9%8A%D9%84-1963"},
+      {name: "المركز العراقي للدراسات — نص اتفاق الوحدة الثلاثية، القاهرة 17/4/1963", url: "https://www.sjc.iq/view.91/"}
+    ]
+  },
+  "04-25": {
+    year: "1982",
+    title: "اكتمال انسحاب إسرائيل من سيناء",
+    body: "في 25 أبريل 1982 كمّلت إسرائيل انسحابها من سيناء وسلّمت آخر جزء منها لمصر، حسب معاهدة السلام سنة 1979. اليوم ده بقى عيد تحرير سيناء والعيد القومي لمصر، والاحتفال الرسمي كان في شرم الشيخ. الانسحاب كان آخر خطوة في اتفاقية السلام، وبعده رجعت سيناء كلها تحت السيادة المصرية.",
+    sources: [
+      {name: "White House statement, 25 April 1982 — Reagan Library", url: "https://www.reaganlibrary.gov/archives/speech/white-house-statement-israeli-withdrawal-sinai-peninsula"},
+      {name: "UPI Archives — Israel returns Sinai to Egypt, 25 April 1982", url: "https://www.upi.com/Archives/1982/04/25/Israel-returns-Sinai-to-Egypt/1136388558800/"}
+    ]
+  },
+  "04-28": {
+    year: "1936",
+    title: "وفاة الملك فؤاد الأول",
+    body: "في 28 أبريل 1936 اتوفى الملك فؤاد الأول في قصر القبة بالقاهرة عن 68 سنة، بعد ما حكم مصر من 1917. في عهده بقيت مصر مملكة مستقلة سنة 1922، وصدر دستور 1923. بعد وفاته مسك العرش ابنه فاروق وهو لسه صغير، فاتعمل مجلس وصاية لحد ما بلغ السن.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — Fuad I of Egypt", url: "https://en.wikipedia.org/wiki/Fuad_I_of_Egypt"},
+      {name: "ويكيبيديا العربية — 28 أبريل", url: "https://ar.wikipedia.org/wiki/28_%D8%A3%D8%A8%D8%B1%D9%8A%D9%84"}
+    ]
+  },
+  "04-06": {
+    year: "2008",
+    title: "إضراب 6 أبريل",
+    body: "في 6 أبريل 2008 اتعمل إضراب عام في مصر، والشرارة كانت من عمال غزل المحلة، وحركة شباب 6 أبريل دعت ليه. الشرطة منعت الإضراب واشتبكت مع المتظاهرين في المحلة، واتقبض على ناس كتير. الحركة اللي نظمت الإضراب سمت نفسها على اسم اليوم ده، وبقت واحدة من أشهر حركات المعارضة في مصر قبل 2011.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — 2008 Egyptian general strike", url: "https://en.wikipedia.org/wiki/2008_Egyptian_general_strike"},
+      {name: "France 24 — Clashes after police thwart national strike, 6 April 2008", url: "https://www.france24.com/en/20080406-clashes-after-police-thwart-national-strike-egypt"}
+    ]
+  },
+  "04-08": {
+    year: "1970",
+    title: "مجزرة بحر البقر",
+    body: "في 8 أبريل 1970 قصفت طيارات إسرائيلية مدرسة ابتدائي في قرية بحر البقر في محافظة الشرقية الصبح، واتقتل 46 طفل. الضربة كانت في وقت حرب الاستنزاف، واعتبرتها مصر استهداف متعمد لمدرسة، والمجزرة زوّدت الضغط الدولي على إسرائيل في الفترة دي.",
+    sources: [
+      {name: "ويكيبيديا العربية — مجزرة بحر البقر", url: "https://ar.wikipedia.org/wiki/%D9%85%D8%AC%D8%B2%D8%B1%D8%A9_%D8%A8%D8%AD%D8%B1_%D8%A7%D9%84%D8%A8%D9%82%D8%B1"},
+      {name: "ويكيبيديا الإنجليزية — April 8", url: "https://en.wikipedia.org/wiki/April_8"}
+    ]
+  },
+  "04-10": {
+    year: "1932",
+    title: "ميلاد عمر الشريف",
+    body: "في 10 أبريل 1932 اتولد عمر الشريف في الإسكندرية، واسمه الحقيقي ميشيل يوسف ديمتري شلهوب. بدأ التمثيل في مصر مع يوسف شاهين في فيلم «صراع في الوادي» سنة 1954، وبعدها بقى نجم عالمي في هوليوود، وخد جوايز عالمية عن أدواره، وفضل واحد من أشهر المصريين في السينما العالمية.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — Omar Sharif", url: "https://en.wikipedia.org/wiki/Omar_Sharif"},
+      {name: "ويكيبيديا العربية — عمر الشريف", url: "https://ar.wikipedia.org/wiki/%D8%B9%D9%85%D8%B1_%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81"}
+    ]
+  },
+  "04-20": {
+    year: "1887",
+    title: "وفاة محمد شريف باشا",
+    body: "في 20 أبريل 1887 اتوفى محمد شريف باشا، تاني رئيس وزراء لمصر، بعد ما اتولى الوزارة أكتر من مرة في عهد الخديوي توفيق. كان من رجال الدولة الكبار في القرن 19، وكان ليه دور في ترتيب شؤون مصر في الفترة اللي سبقت الاحتلال البريطاني.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — Muhammad Sharif Pasha", url: "https://en.wikipedia.org/wiki/Muhammad_Sharif_Pasha"},
+      {name: "ويكيبيديا العربية — 20 أبريل", url: "https://ar.wikipedia.org/wiki/20_%D8%A3%D8%A8%D8%B1%D9%8A%D9%84"}
+    ]
+  },
+  "04-21": {
+    year: "1986",
+    title: "رحيل صلاح جاهين",
+    body: "في 21 أبريل 1986 اتوفى صلاح جاهين عن 55 سنة. كان شاعر ورسام كاريكاتير وسيناريست، وكتب رباعيات صلاح جاهين اللي الناس بتحفظها لحد اليومين دول، وكتب كلمات أغاني وأفلام كتير. واشتهر كمان برسومه الكاريكاتير في روزاليوسف والأهرام.",
+    sources: [
+      {name: "ويكيبيديا العربية — صلاح جاهين", url: "https://ar.wikipedia.org/wiki/%D8%B5%D9%84%D8%A7%D8%AD_%D8%AC%D8%A7%D9%87%D9%8A%D9%86"},
+      {name: "ويكيبيديا الإنجليزية — April 21", url: "https://en.wikipedia.org/wiki/April_21"}
+    ]
+  },
+  "04-16": {
+    year: "2011",
+    title: "حل الحزب الوطني الديمقراطي",
+    body: "في 16 أبريل 2011 قضت المحكمة الإدارية العليا في مصر بحل الحزب الوطني الديمقراطي، الحزب اللي كان بيحكم البلد من عقود وحتى ثورة 25 يناير. الحكم نص كمان على مصادرة أصول الحزب وتسليم ممتلكاته للدولة. القرار كان من مطالب المتظاهرين في التحرير بعد ما سقط نظام مبارك.",
+    sources: [
+      {name: "Reuters — Egypt court dissolves Mubarak\u2019s former ruling party, 16 April 2011", url: "http://www.reuters.com/article/2011/04/16/us-egypt-politics-idUSTRE73F11X20110416"},
+      {name: "The Washington Post — Egyptian court disbands Mubarak\u2019s party, 16 April 2011", url: "https://www.washingtonpost.com/world/egyptian-court-disbands-mubaraks-party/2011/04/16/AFvMUqoD_story.html"},
+      {name: "ويكيبيديا العربية — 16 أبريل", url: "https://ar.wikipedia.org/wiki/16_%D8%A3%D8%A8%D8%B1%D9%8A%D9%84"}
+    ]
+  },
+  "04-24": {
+    year: "1957",
+    title: "إعادة فتح قناة السويس",
+    body: "في 24 أبريل 1957 اتفتحت قناة السويس تاني للملاحة بعد ما كانت مقفولة شهور بسبب العدوان الثلاثي في 1956. القناة كانت اتقفلت والسفن اللي فيها غرقت، واتشالت المخلفات بمشاركة أمم متحدة، وبعدها رجعت الملاحة بشكل طبيعي. إعادة الفتح كانت خطوة كبيرة لمصر بعد الحرب.",
+    sources: [
+      {name: "City AM — On this day: The Suez Canal reopens, 24 April 1957", url: "https://www.cityam.com/on-this-day-the-suez-canal-reopens/"},
+      {name: "ويكيبيديا الإنجليزية — April 24", url: "https://en.wikipedia.org/wiki/April_24"}
+    ]
+  },
+  "04-18": {
+    year: "1888",
+    title: "صدور أول عدد من «المقطم»",
+    body: "في 18 أبريل 1888 صدر في القاهرة العدد الأول من جريدة «المقطم»، على إيد فارس نمر ويعقوب صروف. الجريدة كانت بتطبع بالعربي، وبقت من أهم الصحف في مصر في زمن الاحتلال البريطاني، واشتهرت بموقفها القريب من السلطات البريطانية، وده اللي خلاها محل جدل كبير.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — Al Muqattam", url: "https://en.wikipedia.org/wiki/Al_Muqattam"},
+      {name: "الدستور — ذكرى صدور «المقطم»، 18 أبريل", url: "https://www.dostor.org/5512154"}
+    ]
+  },
+  "04-26": {
+    year: "1888",
+    title: "ميلاد النقراشي باشا",
+    body: "في 26 أبريل 1888 اتولد محمود فهمي النقراشي باشا في الإسكندرية، وبقى رئيس وزراء مصر مرتين في الأربعينات. في عهده اتحوّل ملف فلسطين لملف مركزي في السياسة المصرية، واتقتل في ديسمبر 1948 بعد ما استقال من رئاسة الوزارة.",
+    sources: [
+      {name: "ويكيبيديا الإنجليزية — Mahmoud an-Nukrashi Pasha", url: "https://en.wikipedia.org/wiki/Mahmoud_an-Nukrashi_Pasha"},
+      {name: "ويكيبيديا العربية — 26 أبريل", url: "https://ar.wikipedia.org/wiki/26_%D8%A3%D8%A8%D8%B1%D9%8A%D9%84"}
+    ]
   }
 };
 const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -719,29 +1110,71 @@ const iso = d => d.toISOString().slice(0,10);
 const AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
 const ar=n=>String(n).replace(/[0-9]/g,d=>AR_DIGITS[+d]);
 const lat=s=>String(s).replace(/[A-Za-z][A-Za-z0-9]*(?:[ .,'\u2019\-\u2013&][A-Za-z0-9]+)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
+const scnum=s=>String(s).replace(/(\d+)\s*[-–—]\s*(\d+)/g,(m,a,b)=>'<bdi dir="ltr">'+a+'-'+b+'</bdi>');
+const srcname=s=>{const t=latnum(s); return /[A-Za-z]/.test(t) ? '<bdi dir="ltr">'+t+'</bdi>' : t;};
 const latnum=s=>/[\u0660-\u0669]/.test(s)?String(s).replace(/[\u0660-\u0669]/g,d=>"\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d)):s;
-const NONE = new Set(["12-02","12-16","12-17","12-20","12-22","12-29","12-30","12-31","01-02","01-04","01-06","01-10","01-11","01-17","01-18","01-21","02-02","02-07","02-08","02-12","02-19","02-20","02-21","02-23"]);
+const NONE = new Set(["12-02","12-16","12-20","12-22","12-30","12-31","01-02","01-04","01-06","01-10","01-11","01-17","01-18","01-21","02-02","02-07","02-08","02-12","02-21","02-23","03-04","03-06","03-10","03-11","03-12","03-14","03-16","03-20","03-24"]);
+function dayIdx(k){ const y=2024, m=+k.slice(0,2), dd=+k.slice(3); return Math.round((new Date(y,m-1,dd)-new Date(y,0,1))/864e5); }
+function nearestDay(k){
+  const t=dayIdx(k); let best=null, bd=1e9;
+  for(const c of Object.keys(DATA)){ let dd=Math.abs(dayIdx(c)-t); dd=Math.min(dd,366-dd); if(dd<bd){ bd=dd; best=c; } }
+  return {k:best, d:bd};
+}
+function awayTxt(n){
+  if(n===0) return "";
+  if(n===1) return " — يوم واحد بعيد";
+  if(n===2) return " — يومين بعيد";
+  return " — " + n + " يوم بعيد";
+}
+function renderEmpty(el, k){
+  const known = NONE.has(k), n = nearestDay(k), e = DATA[n.k];
+  const head = known ? "اليوم ده لسه فاضي" : "الشهر ده لسه بيتجهّز";
+  const tag  = known ? "مش في السجل" : "قيد التجميع";
+  const body = known
+    ? "مفيش حدث موثق لليوم ده بمصدرين."
+    : "الشهر ده لسه بيتجمّع.";
+  const why = known
+    ? "مش بنكتب حدث إلا لما يبقى له يوم محدد بالمصادر، ومصدرين مستقلين يأكدوه. على التاريخ ده مفيش حدث مستوفي الشرطين لحد دلوقتي، وأحسن من حدث غلط إن اليوم يفضل فاضي."
+    : "أيام الشهر ده لسه بتتجمع مصادرها. اللي منشور دلوقتي هو اللي عدّى شرط اليوم: تاريخ محدد ومصدرين مستقلين.";
+  const near = e ? '<div class="near"><span class="lbl">أقرب يوم موثق' + awayTxt(n.d) + '</span><a class="nearbtn" href="?d=' + n.k + '">' + (+n.k.slice(3)) + ' ' + AR_MONTHS[+n.k.slice(0,2)-1] + ' ' + latnum(e.year) + ' — ' + lat(latnum(e.title)) + '</a></div>' : '';
+  el.innerHTML = '<article class="ev none"><span class="tag">' + tag + '</span><h2>' + head + '</h2><p>' + body + '</p>'
+    + '<details class="why"><summary>ليه؟</summary><p>' + why + '</p></details>' + near + '</article>';
+}
 function render(el, k, d){
   const e = DATA[k];
   el.classList.toggle("filled", !!e);
-  if(!e){ el.innerHTML = '<p class="empty">' + (NONE.has(k) ? 'مفيش حدث موثق على التاريخ ده لحد دلوقتي.' : 'اليوم ده لسه مافيهوش حدث منشور. الدفعة الجاية بتغطيه.') + '</p>'; return; }
-  const src = e.sources.map(s => '<a href="'+s.url+'" target="_blank" rel="noopener">'+lat(latnum(s.name))+'</a>').join('');
-  el.innerHTML = '<article class="ev"><span class="year">'+latnum(e.year)+'</span><h2>'+lat(latnum(e.title))+'</h2><p>'+lat(latnum(e.body))+'</p><div class="src"><span class="lbl">المصادر:</span>'+src+'</div></article>';
+  if(!e){ renderEmpty(el, k); return; }
+  const src = e.sources.map(s => '<a href="'+s.url+'" target="_blank" rel="noopener">'+srcname(s.name)+'</a>').join('');
+  el.innerHTML = '<article class="ev"><span class="year">'+latnum(e.year)+'</span><h2>'+lat(latnum(e.title))+'</h2><p>'+scnum(lat(latnum(e.body)))+'</p><div class="src"><span class="lbl">المصادر:</span>'+src+'</div></article>';
 }
 
 function updateCard(k){
   const a = document.getElementById("cardshot"), img = document.getElementById("cardshotimg"), p = document.getElementById("cardpending");
+  const cl = document.querySelector(".cardlink");
   if(!a || !img) return;
   a.hidden = true; if(p) p.hidden = true;
+  if(cl) cl.hidden = NONE.has(k);
+  if(NONE.has(k)) return;
   img.onload = () => { a.href = "cards/" + k + ".png"; a.hidden = false; if(p) p.hidden = true; };
   img.onerror = () => { a.hidden = true; if(p) p.hidden = false; };
   img.src = "cards/" + k + ".png";
 }
 
 const now = new Date();
-document.getElementById("today").textContent = ar(now.getDate())+" "+AR_MONTHS[now.getMonth()]+" "+ar(now.getFullYear());
+document.getElementById("today").textContent = now.getDate()+" "+AR_MONTHS[now.getMonth()]+" "+now.getFullYear();
 render(document.getElementById("card"), key(now));
 updateCard(key(now));
+
+// deep link: ?d=MM-DD
+const qd = new URLSearchParams(location.search).get("d");
+if(qd && /^\d\d-\d\d$/.test(qd)){
+  const M = +qd.slice(0,2), D = +qd.slice(3);
+  if(M>=1 && M<=12 && D>=1 && D<=31){
+    const pick = document.getElementById("pick");
+    if(pick) pick.value = "2024-" + qd;
+    render(document.getElementById("result"), qd, new Date(2024, M-1, D));
+  }
+}
 
 // streak
 try{
@@ -752,7 +1185,9 @@ try{
   else if(s.last === y){ n = s.n + 1; }
   else { n = 1; }
   localStorage.setItem("mnh_streak", JSON.stringify({last:t, n:n}));
-  document.getElementById("streak").textContent = ar(n);
+  document.getElementById("streak").textContent = n;
+  const lbl = document.getElementById("streaklbl");
+  if(lbl) lbl.textContent = (n===1) ? "يوم متتالي" : (n===2) ? "يومين متتاليين" : (n>=3 && n<=10) ? "أيام متتالية" : "يوم متتالي";
 }catch(e){}
 
 document.getElementById("pick").addEventListener("change", ev => {
