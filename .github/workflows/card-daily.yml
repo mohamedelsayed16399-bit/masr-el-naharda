@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 2
-          cat > /tmp/render.mjs <<'JS'
+          cat > render-card.mjs <<'JS'
           import fs from 'node:fs';
           import puppeteer from 'puppeteer-core';
 
@@ -57,7 +57,7 @@ jobs:
           console.log('wrote cards/' + k + '.png');
           await browser.close();
           JS
-          node /tmp/render.mjs
+          node render-card.mjs
       - name: Commit card
         run: |
           set -euo pipefail
