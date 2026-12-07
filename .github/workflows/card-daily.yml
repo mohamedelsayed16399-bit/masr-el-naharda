@@ -1,0 +1,68 @@
+name: daily card
+
+on:
+  schedule:
+    - cron: "10 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install puppeteer-core
+        run: npm install puppeteer-core@23 --no-save --no-audit --no-fund
+      - name: Render today's card
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2
+          cat > /tmp/render.mjs <<'JS'
+          import fs from 'node:fs';
+          import puppeteer from 'puppeteer-core';
+
+          const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+          const k = parts.find(p => p.type === 'month').value + '-' + parts.find(p => p.type === 'day').value;
+          console.log('card key', k);
+
+          const candidates = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium-browser', '/usr/bin/chromium'];
+          const executablePath = candidates.find(p => fs.existsSync(p));
+          if (!executablePath) throw new Error('no chrome binary found on this runner');
+
+          const browser = await puppeteer.launch({ executablePath, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+          const page = await browser.newPage();
+          await page.setViewport({ width: 1080, height: 1080, deviceScaleFactor: 1 });
+          await page.goto('http://127.0.0.1:8080/card.html?d=' + k, { waitUntil: 'networkidle0', timeout: 60000 });
+          await page.waitForFunction(() => {
+            const l = document.getElementById('lead');
+            const t = document.getElementById('title');
+            return l && t && l.textContent.trim().length > 0 && !t.textContent.includes('بيحمّل');
+          }, { timeout: 30000 });
+          const title = await page.$eval('#title', el => el.textContent);
+          if (title.includes('مفيش حدث')) {
+            console.log('no event for ' + k + ' - not writing a card');
+            await browser.close();
+            process.exit(0);
+          }
+          await new Promise(r => setTimeout(r, 600));
+          await page.screenshot({ path: 'cards/' + k + '.png' });
+          console.log('wrote cards/' + k + '.png');
+          await browser.close();
+          JS
+          node /tmp/render.mjs
+      - name: Commit card
+        run: |
+          set -euo pipefail
+          git config user.name "cards-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A cards
+          git status --short
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "daily card"
+          git push
