@@ -53,8 +53,10 @@
   .streak b{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 12px;border-radius:999px;background:var(--gold-soft);border:1px solid #e3cda1;color:var(--gold-ink);font-size:1.35rem;font-weight:800;line-height:1}
   .archive{margin-top:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
   .archive h3{margin:0 0 10px;font-size:1rem;font-weight:700}
-  input[type=date]{width:100%;padding:11px 12px;font:inherit;font-size:1rem;color:var(--ink);text-align:center;background:#fff;border:1px solid #d8cdb7;border-radius:12px}
-  input[type=date]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,125,43,.16)}
+  .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pickf{display:flex;flex-direction:column;gap:5px;font-size:.8rem;color:var(--muted);font-weight:600}
+  .pickf select{width:100%;padding:11px 12px;font:inherit;font-size:1rem;color:var(--ink);text-align:center;background:#fff;border:1px solid #d8cdb7;border-radius:12px;appearance:none;-webkit-appearance:none}
+  .pickf select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,125,43,.16)}
   #result{margin-top:12px}
   #result:empty{display:none}
   #result.filled{padding:14px;background:#fdfbf5;border:1px solid var(--line);border-radius:14px}
@@ -69,14 +71,17 @@
 <main>
   <section class="card" id="card"><p class="empty">بيحمّل…</p></section>
   <a class="cardshot" id="cardshot" href="card.html" target="_blank" rel="noopener" hidden>
-    <img id="cardshotimg" alt="كارت النهارده في تاريخ مصر — صورة جاهزة للمشاركة" width="1080" height="1080" decoding="async">
+    <img id="cardshotimg" alt="كارت النهاردة في تاريخ مصر — صورة جاهزة للمشاركة" width="1080" height="1080" decoding="async">
   </a>
   <p class="cardpending" id="cardpending" hidden>كارت النهاردة لسه — بيتولّد أوتوماتيك كل يوم الصبح.</p>
-  <a class="cardlink" href="card.html" target="_blank" rel="noopener">كارت اليوم — صورة تتحط في واتساب</a>
+  <a class="cardlink" href="card.html" target="_blank" rel="noopener">كارت النهاردة — صورة تتحط في واتساب</a>
   <div class="streak"><span class="k" id="streaklbl">يوم متتالي</span><b id="streak">٠</b></div>
   <div class="archive">
     <h3>دوّر على يوم تاني</h3>
-    <input type="date" id="pick" aria-label="اختار تاريخ">
+    <div class="pickrow">
+      <label class="pickf">الشهر<select id="pickm" aria-label="اختار الشهر"></select></label>
+      <label class="pickf">اليوم<select id="pickd" aria-label="اختار اليوم"></select></label>
+    </div>
     <div id="result" aria-live="polite"></div>
   </div>
 </main>
@@ -1607,7 +1612,13 @@ function updateCard(k){
 
 const now = new Date();
 document.getElementById("today").textContent = now.getDate()+" "+AR_MONTHS[now.getMonth()]+" "+now.getFullYear();
-const pickInit = document.getElementById("pick"); if(pickInit) pickInit.value = iso(now);
+const pickM = document.getElementById("pickm"), pickD = document.getElementById("pickd");
+if(pickM && pickD){
+  AR_MONTHS.forEach((mn,i)=>{ const o=document.createElement("option"); o.value=String(i+1).padStart(2,"0"); o.textContent=(i+1)+" "+mn; pickM.appendChild(o); });
+  for(let d=1; d<=31; d++){ const o=document.createElement("option"); o.value=String(d).padStart(2,"0"); o.textContent=d; pickD.appendChild(o); }
+  pickM.value = String(now.getMonth()+1).padStart(2,"0");
+  pickD.value = String(now.getDate()).padStart(2,"0");
+}
 render(document.getElementById("card"), key(now));
 updateCard(key(now));
 
@@ -1616,8 +1627,7 @@ const qd = new URLSearchParams(location.search).get("d");
 if(qd && /^\d\d-\d\d$/.test(qd)){
   const M = +qd.slice(0,2), D = +qd.slice(3);
   if(M>=1 && M<=12 && D>=1 && D<=31){
-    const pick = document.getElementById("pick");
-    if(pick) pick.value = ((M===2 && D===29) ? 2024 : now.getFullYear()) + "-" + qd;
+    if(pickM && pickD){ pickM.value = qd.slice(0,2); pickD.value = qd.slice(3); }
     render(document.getElementById("result"), qd, new Date(2024, M-1, D));
   }
 }
@@ -1636,15 +1646,18 @@ try{
   if(lbl) lbl.textContent = (n===1) ? "يوم متتالي" : (n===2) ? "يومين متتاليين" : (n>=3 && n<=10) ? "أيام متتالية" : "يوم متتالي";
 }catch(e){}
 
-document.getElementById("pick").addEventListener("change", ev => {
-  const v = ev.target.value; if(!v) return;
-  const [Y,M,D] = v.split("-").map(Number);
-  render(document.getElementById("result"), String(M).padStart(2,"0")+"-"+String(D).padStart(2,"0"), new Date(Y,M-1,D));
-});
+function onPick(){
+  const m = pickM && pickM.value, d = pickD && pickD.value;
+  if(!m || !d) return;
+  const M = +m, D = +d;
+  const Y = (M===2 && D===29) ? 2024 : now.getFullYear();
+  render(document.getElementById("result"), m+"-"+d, new Date(Y, M-1, D));
+}
+if(pickM) pickM.addEventListener("change", onPick);
+if(pickD) pickD.addEventListener("change", onPick);
 </script>
 </body>
 </html>
-
 
 
 
