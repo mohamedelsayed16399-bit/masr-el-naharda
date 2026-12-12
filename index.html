@@ -1628,7 +1628,10 @@ if(qd && /^\d\d-\d\d$/.test(qd)){
   const M = +qd.slice(0,2), D = +qd.slice(3);
   if(M>=1 && M<=12 && D>=1 && D<=31){
     if(pickM && pickD){ pickM.value = qd.slice(0,2); pickD.value = qd.slice(3); }
-    render(document.getElementById("result"), qd, new Date(2024, M-1, D));
+    render(document.getElementById("card"), qd, new Date(2024, M-1, D));
+    updateCard(qd);
+    const t0 = document.getElementById("today");
+    if(t0) t0.textContent = D + " " + AR_MONTHS[M-1] + " " + new Date(2024, M-1, D).getFullYear();
   }
 }
 
@@ -1651,7 +1654,13 @@ function onPick(){
   if(!m || !d) return;
   const M = +m, D = +d;
   const Y = (M===2 && D===29) ? 2024 : now.getFullYear();
-  render(document.getElementById("result"), m+"-"+d, new Date(Y, M-1, D));
+  const k = m+"-"+d;
+  render(document.getElementById("card"), k, new Date(Y, M-1, D));
+  updateCard(k);
+  const t = document.getElementById("today");
+  if(t) t.textContent = D + " " + AR_MONTHS[M-1] + " " + Y;
+  const rd = document.getElementById("result");
+  if(rd) rd.innerHTML = "";
 }
 if(pickM) pickM.addEventListener("change", onPick);
 if(pickD) pickD.addEventListener("change", onPick);
