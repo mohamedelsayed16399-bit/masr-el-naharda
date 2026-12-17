@@ -11,9 +11,13 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "MM-DD ليوم معيّن (فاضي = النهاردة + أي يوم ناقص)"
+        description: "MM-DD ليوم معيّن، أو قايمة زي 12-07,12-08، أو all = كل الأيام اللي ليها حدث (فاضي = النهاردة + أي يوم ناقص)"
         required: false
         default: ""
+      force:
+        description: "أعد توليد الكارت حتى لو موجود"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,6 +42,7 @@ jobs:
       - name: Render missing cards
         env:
           CARD_DATE: ${{ github.event.inputs.date }}
+          CARD_FORCE: ${{ github.event.inputs.force }}
         run: |
           set -euo pipefail
           python3 -m http.server 8137 --bind 127.0.0.1 >/dev/null 2>&1 &
@@ -53,15 +58,27 @@ jobs:
           };
 
           const wanted = (process.env.CARD_DATE || '').trim();
+          const force = String(process.env.CARD_FORCE || '').toLowerCase() === 'true';
+
+          const dataKeys = () => {
+            const html = fs.readFileSync('index.html', 'utf8');
+            const m = html.match(/const DATA = (\{[\s\S]*?\n\});/);
+            if (!m) throw new Error('DATA not found in index.html');
+            return Object.keys(new Function('return (' + m[1] + ')')());
+          };
+
           const keys = [];
-          if (wanted) {
-            keys.push(wanted);
-          } else {
+          if (!wanted) {
             const now = Date.now();
             for (let i = 0; i < 2; i++) keys.push(keyOf(new Date(now - i * 86400000)));
+          } else if (wanted.toLowerCase() === 'all') {
+            keys.push(...dataKeys());
+          } else {
+            keys.push(...wanted.split(/[,\s]+/).filter(Boolean));
           }
 
-          const todo = keys.filter(k => !fs.existsSync('cards/' + k + '.png'));
+          console.log('force:', force);
+          const todo = force ? keys : keys.filter(k => !fs.existsSync('cards/' + k + '.png'));
           console.log('checked:', keys.join(','), '| missing:', todo.join(',') || 'none');
           if (todo.length === 0) process.exit(0);
 
