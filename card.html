@@ -48,7 +48,11 @@ function draw(DATA, k){
   const now = new Date();
   const p = k.split("-").map(Number);
   const e = DATA[k];
-  document.getElementById("date").textContent = ar(p[1]) + " " + AR_MONTHS[p[0]-1] + " " + ar(now.getFullYear());
+  const nowY = now.getFullYear(), nowM = now.getMonth() + 1;
+  let chipY = nowY;
+  if (p[0] === 12 && nowM === 1) chipY = nowY - 1;
+  if (p[0] === 1 && nowM === 12) chipY = nowY + 1;
+  document.getElementById("date").textContent = ar(p[1]) + " " + AR_MONTHS[p[0]-1] + " " + ar(chipY);
   if(!e){
     document.getElementById("year").textContent = "—";
     document.getElementById("title").textContent = "مفيش حدث منشور لليوم ده";
