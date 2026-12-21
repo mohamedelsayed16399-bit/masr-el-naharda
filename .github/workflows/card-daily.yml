@@ -2,10 +2,10 @@ name: daily card
 
 on:
   schedule:
-    - cron: "10 5 * * *"
-    - cron: "10 9 * * *"
-    - cron: "10 13 * * *"
-    - cron: "10 17 * * *"
+    - cron: "10 2 * * *"
+    - cron: "10 8 * * *"
+    - cron: "10 14 * * *"
+    - cron: "10 20 * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -70,7 +70,7 @@ jobs:
           const keys = [];
           if (!wanted) {
             const now = Date.now();
-            for (let i = 0; i < 2; i++) keys.push(keyOf(new Date(now - i * 86400000)));
+            for (let i = -1; i <= 1; i++) keys.push(keyOf(new Date(now - i * 86400000)));
           } else if (wanted.toLowerCase() === 'all') {
             keys.push(...dataKeys());
           } else {
