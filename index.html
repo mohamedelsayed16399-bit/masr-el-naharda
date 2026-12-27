@@ -62,8 +62,67 @@
   #result.filled{padding:14px;background:#fdfbf5;border:1px solid var(--line);border-radius:14px}
   footer{max-width:620px;margin:16px auto 28px;padding:0 18px;color:var(--muted);font-size:.9rem;line-height:1.85;text-align:center}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 </head>
 <body>
+<!-- playhub-apk-banner:v2 -->
+<style id="playhub-apk-style">
+#playhub-apk-banner{position:relative;z-index:2147483000;display:flex;align-items:stretch;gap:4px;
+ flex:none;width:100%;box-sizing:border-box;margin:0;
+ background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;font-family:system-ui,sans-serif;
+ padding:4px 6px;padding-top:calc(4px + env(safe-area-inset-top,0px));box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#playhub-apk-banner a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:48px;padding:6px 10px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;
+ line-height:1.25;text-align:center;border-radius:10px}
+#playhub-apk-banner a:active{background:rgba(255,255,255,.18)}
+#playhub-apk-banner button{flex:none;width:48px;min-height:48px;border:0;border-radius:10px;
+ background:rgba(255,255,255,.22);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<div id="playhub-apk-banner" dir="rtl" role="region" aria-label="تثبيت التطبيق">
+<a href="https://mohamedelsayed16399-bit.github.io/masr-el-naharda/apk/masr-el-naharda.apk" download>📲 ثبّت التطبيق على موبايلك (APK)</a>
+<button type="button" aria-label="إخفاء شريط التثبيت">×</button>
+</div>
+<script id="playhub-apk-script">(function(){
+var B=document.getElementById('playhub-apk-banner');if(!B)return;
+function installed(){try{
+ if(sessionStorage.getItem('playhubInstalled')==='1')return true;
+ var cap=window.Capacitor;
+ if(cap&&((cap.isNativePlatform&&cap.isNativePlatform())||cap.Plugins))return true;
+ if(location.protocol==='capacitor:'||location.protocol==='file:')return true;
+ if(document.referrer.indexOf('android-app://')===0){sessionStorage.setItem('playhubInstalled','1');return true;}
+ if(window.matchMedia&&matchMedia('(display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui)').matches)return true;
+ if(navigator.standalone)return true;
+}catch(e){}return false;}
+var shifted=[];
+function unshift(){shifted.forEach(function(el){try{el.style.translate=el.dataset.playhubPrevTranslate||'';delete el.dataset.playhubPrevTranslate;}catch(e){}});shifted=[];}
+function shiftFixed(){
+ var h=B.offsetHeight;if(!h)return;
+ var els=document.querySelectorAll('body *');
+ for(var i=0;i<els.length;i++){var el=els[i];
+  if(el===B||B.contains(el)||el.dataset.playhubPrevTranslate!==undefined)continue;
+  var cs;try{cs=getComputedStyle(el);}catch(e){continue;}
+  if(cs.position!=='fixed')continue;
+  var r=el.getBoundingClientRect();
+  if(r.width===0||r.height===0)continue;
+  if(r.width>=innerWidth*0.92&&r.height>=innerHeight*0.85)continue; /* كانفس/خلفية ملء الشاشة */
+  if(r.top<h&&r.bottom>0){el.dataset.playhubPrevTranslate=el.style.translate||'';
+   el.style.translate='0 '+h+'px';shifted.push(el);}
+ }
+}
+function dismiss(){try{sessionStorage.setItem('playhubApkDismissed','1');}catch(e){}
+ unshift();B.remove();var s=document.getElementById('playhub-apk-style');if(s)s.remove();}
+if(installed()||(function(){try{return sessionStorage.getItem('playhubApkDismissed')==='1';}catch(e){return false;}})()){B.remove();return;}
+B.querySelector('button').addEventListener('click',dismiss);
+try{var r0=B.getBoundingClientRect();
+ if(r0.top>0)B.style.marginTop=(-r0.top)+'px';
+ if(r0.left>0){B.style.marginLeft=(-r0.left)+'px';B.style.marginRight=(-(innerWidth-r0.right))+'px';B.style.width='auto';}
+}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shiftFixed);else shiftFixed();
+setTimeout(shiftFixed,600);setTimeout(shiftFixed,1800);
+})();</script>
+<!-- /playhub-apk-banner:v2 -->
+
 <header>
   <h1>النهارده في تاريخ مصر</h1>
   <p class="datestamp" id="today">—</p>
@@ -73,7 +132,7 @@
   <a class="cardshot" id="cardshot" href="card.html" target="_blank" rel="noopener" hidden>
     <img id="cardshotimg" alt="كارت النهاردة في تاريخ مصر — صورة جاهزة للمشاركة" width="1080" height="1080" decoding="async">
   </a>
-  <p class="cardpending" id="cardpending" hidden>كارت النهاردة لسه — بيتولّد أوتوماتيك كل يوم الصبح.</p>
+  <p class="cardpending" id="cardpending" hidden>مفيش كارت لليوم ده لأنه مش في السجل الموثق.</p>
   <a class="cardlink" href="card.html" target="_blank" rel="noopener">كارت النهاردة — صورة تتحط في واتساب</a>
   <div class="streak"><span class="k" id="streaklbl">يوم متتالي</span><b id="streak">٠</b></div>
   <div class="archive">
@@ -86,7 +145,7 @@
   </div>
 </main>
 <footer>
-  المحتوى بيتجهز دفعات أسبوعية، والصفحة بتختار يومها من تاريخ جهازك. نسخة أولى: الصوت والصورة في الدفعة الجاية.
+  المحتوى بيتجهز دفعات أسبوعية، والصفحة بتختار يومها من تاريخ جهازك. كارت اليوم اللي مالوش صورة جاهزة بيتولّد على جهازك من نص اليوم نفسه.
 </footer>
 <script>
 const DATA = {
@@ -3479,16 +3538,60 @@ function render(el, k, d){
   el.innerHTML = '<article class="ev"><span class="year">'+arnum(e.year)+'</span><h2>'+lat(arnum(e.title))+'</h2><p>'+scnum(lat(arnum(e.body)))+'</p><div class="src"><span class="lbl">المصادر:</span>'+src+'</div></article>';
 }
 
+/* صور كروت جاهزة على الخادم موجودة فقط لهذه الأيام؛ باقي أيام السنة
+   يُولَّد كارتها هنا من نص اليوم نفسه (بديل صادق، بلا صورة مكسورة ولا 404). */
+const READY_CARDS = new Set(["12-07","12-08","12-09","12-10","12-11","12-12","12-13","12-14","12-15","12-16","12-17","12-18","12-19","12-20","12-21","12-22","12-23","12-24","12-25","12-26","12-27","12-28"]);
+function wrapLines(ctx, text, maxW){
+  const words = String(text).split(/\s+/), lines = []; let line = "";
+  for(const w of words){
+    const t = line ? line + " " + w : w;
+    if(ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function generatedCard(k){
+  const e = DATA[k]; if(!e) return null;
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0,0,1080,1080);
+  g.addColorStop(0,"#0b1f33"); g.addColorStop(1,"#1e5476");
+  x.fillStyle = g; x.fillRect(0,0,1080,1080);
+  x.fillStyle = "#c8952f"; x.fillRect(0,0,1080,8);
+  x.direction = "rtl"; x.textAlign = "right";
+  x.fillStyle = "#e8d9b8"; x.font = "700 40px Tahoma, sans-serif";
+  x.fillText("النهارده في تاريخ مصر", 1000, 110);
+  x.fillStyle = "#c6d6e2"; x.font = "700 44px Tahoma, sans-serif";
+  x.fillText(ar(+k.slice(3)) + " " + AR_MONTHS[+k.slice(0,2)-1], 1000, 190);
+  x.fillStyle = "#e9cf9b"; x.font = "800 52px Tahoma, sans-serif";
+  x.fillText(arnum(e.year), 1000, 300);
+  let y = 410;
+  x.fillStyle = "#ffffff"; x.font = "800 68px Tahoma, sans-serif";
+  for(const ln of wrapLines(x, arnum(e.title), 920).slice(0,3)){ x.fillText(ln, 1000, y); y += 92; }
+  x.fillStyle = "#c8952f"; x.fillRect(810, y - 40, 190, 5); y += 30;
+  x.fillStyle = "#c6d6e2"; x.font = "400 40px Tahoma, sans-serif";
+  const lead = arnum(String(e.body).split(". ")[0] + ".");
+  for(const ln of wrapLines(x, lead, 920).slice(0,6)){ if(y > 950) break; x.fillText(ln, 1000, y); y += 64; }
+  x.fillStyle = "#e8d9b8"; x.font = "400 28px Tahoma, sans-serif"; x.textAlign = "center";
+  x.fillText("كارت مولّد من نص اليوم — mohamedelsayed16399-bit.github.io/masr-el-naharda", 540, 1030);
+  return c.toDataURL("image/jpeg", 0.88);
+}
 function updateCard(k){
   const a = document.getElementById("cardshot"), img = document.getElementById("cardshotimg"), p = document.getElementById("cardpending");
   const cl = document.querySelector(".cardlink");
   if(!a || !img) return;
   a.hidden = true; if(p) p.hidden = true;
-  if(cl) cl.hidden = NONE.has(k);
-  if(NONE.has(k)) return;
-  img.onload = () => { a.href = "cards/" + k + ".png"; a.hidden = false; if(p) p.hidden = true; };
-  img.onerror = () => { a.hidden = true; if(p) p.hidden = false; };
-  img.src = "cards/" + k + ".png";
+  const has = !!DATA[k] && !NONE.has(k);
+  if(cl){ cl.hidden = !has; if(has) cl.href = "card.html?d=" + k; }
+  if(!has) return;
+  if(READY_CARDS.has(k)){
+    img.onload = () => { a.href = "cards/" + k + ".png"; a.removeAttribute("download"); a.hidden = false; };
+    img.onerror = () => { const u = generatedCard(k); if(u){ img.src = u; a.href = u; a.download = "masr-" + k + ".jpg"; a.hidden = false; } };
+    img.src = "cards/" + k + ".png";
+  } else {
+    const u = generatedCard(k);
+    if(u){ img.src = u; a.href = u; a.download = "masr-" + k + ".jpg"; a.hidden = false; }
+  }
 }
 
 const now = new Date();
@@ -3551,12 +3654,10 @@ if(pickD) pickD.addEventListener("change", onPick);
 #pickm,#pickd,select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a5314' stroke-width='3' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 12px center;background-size:16px 16px;padding-left:38px}
 </style>
 
-<!-- apk-install-btn:v1 -->
-<div id="apkInstallBtn" dir="rtl" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45);font-family:system-ui,sans-serif;max-width:94vw">
-<a href="https://mohamedelsayed16399-bit.github.io/masr-el-naharda/apk/masr-el-naharda.apk" download style="color:#fff;text-decoration:none;font-weight:800;font-size:16px;white-space:nowrap">📲 ثبّت التطبيق على موبايلك</a>
-<button aria-label="إخفاء" onclick="try{sessionStorage.setItem('apkBtnDismissed','1')}catch(e){};document.getElementById('apkInstallBtn').remove()" style="background:rgba(255,255,255,.25);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;flex:none">×</button>
-</div>
-<script>(function(){try{var n=(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||Capacitor.Plugins))||location.protocol==='capacitor:'||location.protocol==='file:'||document.referrer.indexOf('android-app://')===0;if(n||sessionStorage.getItem('apkBtnDismissed')){var e=document.getElementById('apkInstallBtn');if(e)e.remove();}}catch(e){}})();</script>
+<script id="playhub-sw-register">(function(){try{
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});}
+}catch(e){}})();</script>
 </body>
 </html>
 
